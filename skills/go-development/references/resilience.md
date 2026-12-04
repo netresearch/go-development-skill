@@ -13,5 +13,5 @@ Outside the job scheduler (HTTP clients, background workers), exponential
 backoff, circuit breakers, graceful shutdown, rate limiting, and health
 checks are standard patterns backed by well-known libraries
 (`golang.org/x/time/rate` for rate limiting; `context` + `sync.WaitGroup` +
-`os/signal` for graceful shutdown) — no Netresearch-specific convention
+`os/signal` for graceful shutdown) — no Lufox-specific convention
 beyond what's documented in `references/cron-scheduling.md`.

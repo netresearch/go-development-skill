@@ -3,7 +3,7 @@
 
 # Cron Scheduling with go-cron
 
-[`github.com/netresearch/go-cron`](https://github.com/netresearch/go-cron) is a maintained fork of `robfig/cron` — the most popular cron library for Go — with bug fixes, runtime schedule updates, per-entry context, resilience middleware, and modern toolchain support.
+[`github.com/netresearch/go-cron`](https://github.com/lufox-digital/go-cron) is a maintained fork of `robfig/cron` — the most popular cron library for Go — with bug fixes, runtime schedule updates, per-entry context, resilience middleware, and modern toolchain support.
 
 ## Installation
 
@@ -402,4 +402,4 @@ Key behavior differences:
 - **DST spring-forward**: A job whose times fall in the gap runs once, at the earliest skipped time shifted by the length of the gap (2:30 runs at 3:30), instead of being silently skipped; `DSTSkip` (or `RobfigCompat`) restores the skip
 - **Chain execution**: `Entry.Run()` properly invokes chain wrappers
 
-See the [migration guide](https://github.com/netresearch/go-cron/blob/main/docs/MIGRATION.md) for full details.
+See the [migration guide](https://github.com/lufox-digital/go-cron/blob/main/docs/MIGRATION.md) for full details.

@@ -290,12 +290,12 @@ func (c *Cache) Get(key string) ([]byte, bool) {
 
 ### Testing an Interleaving: Hold the Lock, Don't Stress It
 
-A test that repeats a scenario many times and hopes one round lands in the critical window is a weak guard. The window is often microseconds wide, so the test stays green when the fix is removed. In [ofelia#900](https://github.com/netresearch/ofelia/pull/900), a 30-round test caught its target mutation in 3 of 3 runs under `-race` but in only 1 of 3 runs without the race detector.
+A test that repeats a scenario many times and hopes one round lands in the critical window is a weak guard. The window is often microseconds wide, so the test stays green when the fix is removed. In [ofelia#900](https://github.com/lufox-digital/ofelia/pull/900), a 30-round test caught its target mutation in 3 of 3 runs under `-race` but in only 1 of 3 runs without the race detector.
 
 Two approaches are reliable:
 
-1. **Remove the window.** If two operations race because one of them runs outside the lock that orders the other, take that lock. In [ofelia#900](https://github.com/netresearch/ofelia/pull/900), the end of a run takes the registration mutex around the step that races a job update, so the update can no longer fall in between.
-2. **Hold the window open from the test.** When production code performs step A, then takes a mutex, then performs step B, a test that holds that mutex stops the code exactly between A and B. Let the competing goroutine run into the window, then release the mutex and assert. [ofelia#901](https://github.com/netresearch/ofelia/pull/901) holds the scheduler's mutex while `RemoveJob` runs, so `RemoveJob` stops after deleting the cron entry and before updating the job maps. The test passes 10 of 10 runs on the current code and fails 10 of 10 with the mutation.
+1. **Remove the window.** If two operations race because one of them runs outside the lock that orders the other, take that lock. In [ofelia#900](https://github.com/lufox-digital/ofelia/pull/900), the end of a run takes the registration mutex around the step that races a job update, so the update can no longer fall in between.
+2. **Hold the window open from the test.** When production code performs step A, then takes a mutex, then performs step B, a test that holds that mutex stops the code exactly between A and B. Let the competing goroutine run into the window, then release the mutex and assert. [ofelia#901](https://github.com/lufox-digital/ofelia/pull/901) holds the scheduler's mutex while `RemoveJob` runs, so `RemoveJob` stops after deleting the cron entry and before updating the job maps. The test passes 10 of 10 runs on the current code and fails 10 of 10 with the mutation.
 
 ```go
 s.mu.Lock()

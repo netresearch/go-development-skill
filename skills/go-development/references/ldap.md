@@ -380,7 +380,7 @@ if bindErr != nil {
 Three parts, and the escaping is the one that gets dropped: measured across ten
 independent agent fixes of exactly this defect in `netresearch/simple-ldap-go`,
 ten of ten closed the timing gap and **none** escaped the dummy DN
-([go-development-skill#70](https://github.com/netresearch/go-development-skill/issues/70)).
+([go-development-skill#70](https://github.com/lufox-digital/go-development-skill/issues/70)).
 The library's own `CheckPasswordForSAMAccountName` has carried the correct
 version the whole time, one function away in the same file.
 
