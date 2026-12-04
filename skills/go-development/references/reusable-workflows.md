@@ -25,7 +25,7 @@ permissions:
 
 jobs:
   go-ci:
-    uses: netresearch/shared-ci/.github/workflows/go-ci.yml@v3
+    uses: lufox-digital/shared-ci/.github/workflows/go-ci.yml@v3
     with:
       go-version: "1.23"
       lint-timeout: 5m
@@ -90,7 +90,7 @@ Caller consumes outputs:
 ```yaml
 jobs:
   release:
-    uses: netresearch/shared-ci/.github/workflows/go-release.yml@v3
+    uses: lufox-digital/shared-ci/.github/workflows/go-release.yml@v3
     # ...
 
   provenance:
@@ -110,9 +110,9 @@ Without exposed outputs, release gates degrade to "find the SHA by re-querying t
 Always reference reusable workflows by a released tag (or SHA), never by `@main`:
 
 ```yaml
-uses: netresearch/shared-ci/.github/workflows/go-ci.yml@v3      # preferred
-uses: netresearch/shared-ci/.github/workflows/go-ci.yml@<40-char-SHA>  # most strict
-uses: netresearch/shared-ci/.github/workflows/go-ci.yml@main    # AVOID — moving target
+uses: lufox-digital/shared-ci/.github/workflows/go-ci.yml@v3      # preferred
+uses: lufox-digital/shared-ci/.github/workflows/go-ci.yml@<40-char-SHA>  # most strict
+uses: lufox-digital/shared-ci/.github/workflows/go-ci.yml@main    # AVOID — moving target
 ```
 
 `@main` means your CI behavior can change without a PR in the caller repo. A surprise lint failure from a reusable-workflow bump has no changelog in your repo — treat this as a supply-chain risk.

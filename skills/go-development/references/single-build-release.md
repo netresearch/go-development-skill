@@ -57,7 +57,7 @@ strategy:
       - { target: darwin-amd64,  goos: darwin,  goarch: amd64 }
       - { target: darwin-arm64,  goos: darwin,  goarch: arm64 }
       - { target: windows-amd64, goos: windows, goarch: amd64 }
-uses: netresearch/.github/.github/workflows/build-go-attest.yml@main
+uses: lufox-digital/.github/.github/workflows/build-go-attest.yml@main
 with:
   binary-name: ${{ github.event.repository.name }}-${{ matrix.target }}
   main-package: auto
@@ -89,7 +89,7 @@ Depends on `binaries` so the release has the assets ready:
 ```yaml
 container:
   needs: [create-release, binaries]
-  uses: netresearch/.github/.github/workflows/build-container.yml@main
+  uses: lufox-digital/.github/.github/workflows/build-container.yml@main
   permissions:
     contents: read
     packages: write

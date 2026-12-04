@@ -70,7 +70,7 @@ gh api repos/OWNER/REPO/branches/main/protection -X DELETE
 ```
 
 Copy a live ruleset as the template instead of hand-writing JSON:
-`gh api repos/netresearch/go-cron/rulesets --jq '.[]|{id,name}'`, then `GET`
+`gh api repos/lufox-digital/go-cron/rulesets --jq '.[]|{id,name}'`, then `GET`
 the id and adjust. Org-level rulesets would replace the per-repo copies, but
 require a paid GitHub plan (the free org tier returns 403).
 
