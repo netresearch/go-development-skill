@@ -4,7 +4,7 @@
 # Go API Design Patterns
 
 Functional options, builders, bitmask flags, and interface-segregation are
-standard Go idioms with no Netresearch-specific variant — see
+standard Go idioms with no Lufox-specific variant — see
 `references/cron-scheduling.md` § Custom Parser Construction (Bitmask
 Options) for the org's one concrete instance (go-cron's `ParseOption`).
 

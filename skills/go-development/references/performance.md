@@ -106,7 +106,7 @@ limit from the container runtime instead: `docker inspect` shows it in
 `HostConfig.CpuPeriod` (`--cpu-quota`; a `CpuPeriod` of 0 means the default
 of 100000 µs). That is the container's own limit, the one the runtime uses.
 A tighter limit on a parent cgroup is enforced by the kernel and ignored by
-the runtime; `nr_throttled` in `cpu.stat` shows its effect. [netresearch/ofelia#972](https://github.com/netresearch/ofelia/pull/972)
+the runtime; `nr_throttled` in `cpu.stat` shows its effect. [lufox-digital/ofelia#972](https://github.com/lufox-digital/ofelia/pull/972)
 is an example; its first version copied the lookup, walked the parent
 cgroups, and showed a limit the runtime ignores.
 
@@ -147,7 +147,7 @@ cgroups, and showed a limit the runtime ignores.
   each process, unless the writer implements `io.ReaderFrom`. Wrap the
   writer with a `ReadFrom` that copies with a buffer from a `sync.Pool`.
   Measured: 101 KB to 38 KB allocated per local job run, run time unchanged
-  ([netresearch/ofelia#973](https://github.com/netresearch/ofelia/pull/973)).
+  ([lufox-digital/ofelia#973](https://github.com/lufox-digital/ofelia/pull/973)).
 
   ```go
   var copyBuffers = sync.Pool{New: func() any { b := make([]byte, 32*1024); return &b }}

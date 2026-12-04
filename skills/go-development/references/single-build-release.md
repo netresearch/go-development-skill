@@ -5,7 +5,7 @@
 
 Cross-compile every target once, publish the binaries as GitHub Release assets, then re-use those same binaries to assemble the container image. One `go build` per platform serves both release-page downloads AND the image push — no second compile in a Dockerfile, no drift between the tarball and the image.
 
-This is the fleet convention for every go-app repo (ofelia, raybeam, ldap-manager, ldap-selfservice-password-changer). The template for it lives in [`netresearch/.github/templates/go-app`](https://github.com/netresearch/.github/tree/main/templates/go-app) and consumers sync from it; this doc explains the moving parts so you can debug a specific repo or introduce a new one.
+This is the fleet convention for every go-app repo (ofelia, raybeam, ldap-manager, ldap-selfservice-password-changer). The template for it lives in [`netresearch/.github/templates/go-app`](https://github.com/lufox-digital/.github/tree/main/templates/go-app) and consumers sync from it; this doc explains the moving parts so you can debug a specific repo or introduce a new one.
 
 ## Quick index
 
@@ -299,7 +299,7 @@ fi
 LDFLAGS="${LDFLAGS} -X main.buildTime=${BUILD_TS}"
 ```
 
-**Do not** pipe stderr into `BUILD_TS` via `2>&1` — a harmless warning (e.g., CRLF normalization) would end up inside the ldflag value. See [workflow-bash-patterns.md](https://github.com/netresearch/github-project-skill/blob/main/skills/github-project/references/workflow-bash-patterns.md) in the github-project skill for details.
+**Do not** pipe stderr into `BUILD_TS` via `2>&1` — a harmless warning (e.g., CRLF normalization) would end up inside the ldflag value. See [workflow-bash-patterns.md](https://github.com/lufox-digital/github-project-skill/blob/main/skills/github-project/references/workflow-bash-patterns.md) in the github-project skill for details.
 
 Works for both tag push and workflow_dispatch "rebuild tag" backfills, so `main.buildTime` is never empty when the feature is opted in.
 
@@ -307,7 +307,7 @@ Works for both tag push and workflow_dispatch "rebuild tag" backfills, so `main.
 
 - [reusable-workflows.md](./reusable-workflows.md) — how caller/reusable permission propagation works
 - [docker.md](./docker.md) — Docker client patterns in Go code (not Dockerfile)
-- github-project-skill [workflow-bash-patterns.md](https://github.com/netresearch/github-project-skill/blob/main/skills/github-project/references/workflow-bash-patterns.md) — bash inside `run:` gotchas
+- github-project-skill [workflow-bash-patterns.md](https://github.com/lufox-digital/github-project-skill/blob/main/skills/github-project/references/workflow-bash-patterns.md) — bash inside `run:` gotchas
 
 ## GoReleaser changelog: `github-native` ignores your filters
 

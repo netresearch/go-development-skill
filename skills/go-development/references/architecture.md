@@ -10,7 +10,7 @@ packages, one directory per bounded concern (business logic, CLI, HTTP
 layer, config). See
 [golang-standards/project-layout](https://github.com/golang-standards/project-layout)
 for a common (if unofficial) community reference — there is no
-Netresearch-specific override.
+Lufox-specific override.
 
 ## State Mutation Completeness
 

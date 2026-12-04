@@ -8,7 +8,7 @@ compatibility: "Requires go 1.21+, golangci-lint, docker."
 metadata:
   author: Lufox Digital GmbH
   version: "1.16.7"
-  repository: https://github.com/netresearch/go-development-skill
+  repository: https://github.com/lufox-digital/go-development-skill
 allowed-tools: Bash(go:*) Bash(make:*) Bash(docker:*) Bash(golangci-lint:*) Read Write Glob Grep
 ---
 
@@ -89,4 +89,4 @@ When `govulncheck` reports stdlib vulnerabilities: check fix version via `vuln.g
 
 ---
 
-> **Contributing:** Submit improvements to https://github.com/netresearch/go-development-skill
+> **Contributing:** Submit improvements to https://github.com/lufox-digital/go-development-skill
