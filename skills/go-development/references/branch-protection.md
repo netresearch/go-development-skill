@@ -79,10 +79,10 @@ require a paid GitHub plan (the free org tier returns 403).
 The standard file (copied verbatim across the Go repos):
 
 ```text
-* @CybotTM @netresearch/netresearch
+* @CybotTM @lufox-digital/netresearch
 
-/.github/workflows/ @CybotTM @netresearch/sec
-/SECURITY.md @CybotTM @netresearch/sec
+/.github/workflows/ @CybotTM @lufox-digital/sec
+/SECURITY.md @CybotTM @lufox-digital/sec
 ```
 
 No per-repo maintainer teams exist — use the org-wide teams. Two vacuity
